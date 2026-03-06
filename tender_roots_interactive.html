@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tender Roots — Unit 1 Workshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:#2BBFBF; --teal-dark:#1A9090; --teal-soft:#E6F9F9; --teal-mid:#C8EEEE;
+  --coral:#FF7B6B; --coral-soft:#FFF0EE;
+  --peach:#FFAB76; --peach-soft:#FFF6EE;
+  --lavender:#A78BFA; --lavender-soft:#F3EFFE;
+  --mint:#34D399; --mint-soft:#EDFBF5;
+  --gold:#F59E0B; --gold-soft:#FFFBEB;
+  --rose:#F472B6; --rose-soft:#FDF2F8;
+  --dark:#1E2D3D; --text:#3D5166; --muted:#8BA0B2;
+  --border:#EDF2F7; --bg:#F7FAFA; --white:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--dark);height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+
+/* TOP BAR */
+.topbar{background:var(--white);border-bottom:1px solid var(--border);height:64px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 1px 8px rgba(0,0,0,0.04);}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-logo{width:38px;height:38px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 3px 10px rgba(43,191,191,0.3);}
+.brand-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--dark);}
+.brand-sub{font-size:11px;color:var(--muted);font-weight:700;}
+.prog-pill{display:flex;align-items:center;gap:10px;background:var(--teal-soft);padding:7px 15px;border-radius:99px;}
+.prog-bar{width:160px;height:6px;background:var(--teal-mid);border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),#5DDEDE);border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.prog-txt{font-size:12px;font-weight:800;color:var(--teal-dark);white-space:nowrap;}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden;}
+
+/* SIDEBAR */
+.sidebar{width:252px;background:var(--white);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0;padding:20px 0;}
+.sb-section{font-size:9.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);padding:0 18px 10px;}
+.sb-divider{height:1px;background:var(--border);margin:10px 14px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;transition:all .18s;margin:2px 8px;border-radius:11px;}
+.nav-item:hover{background:var(--teal-soft);}
+.nav-item.active{background:var(--teal-soft);}
+.nav-item.done .nav-bul{background:var(--mint)!important;box-shadow:0 3px 8px rgba(52,211,153,.28)!important;}
+.nav-bul{width:32px;height:32px;border-radius:9px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:all .2s;}
+.nav-item.active .nav-bul{background:var(--teal);box-shadow:0 3px 10px rgba(43,191,191,.35);}
+.nav-info{flex:1;min-width:0;}
+.nav-t{font-size:12.5px;font-weight:700;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-item.active .nav-t{color:var(--teal-dark);}
+.nav-s{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px;}
+.nav-ck{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:8px;color:transparent;flex-shrink:0;transition:all .2s;}
+.nav-item.active .nav-ck{border-color:var(--teal);}
+.nav-item.done .nav-ck{background:var(--mint);border-color:var(--mint);color:white;}
+
+/* PHASE BADGE in sidebar */
+.sb-phase{display:flex;align-items:center;gap:8px;padding:8px 18px;margin:6px 8px 2px;}
+.phase-pill{font-size:9px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:99px;}
+.phase-pill.pre{background:#FFF6EE;color:#CC6600;}
+.phase-pill.in{background:var(--teal-soft);color:var(--teal-dark);}
+.phase-pill.hw{background:var(--mint-soft);color:#059669;}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;padding:36px 48px 48px;scroll-behavior:smooth;}
+
+/* SLIDES */
+.slide{display:none;}
+.slide.active{display:block;animation:fadeUp .32s cubic-bezier(.4,0,.2,1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* TYPOGRAPHY */
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal-dark);background:var(--teal-soft);padding:5px 12px;border-radius:99px;margin-bottom:14px;}
+.eyebrow.pre{background:#FFF6EE;color:#CC6600;}
+.eyebrow.hw{background:var(--mint-soft);color:#059669;}
+.page-title{font-family:'Playfair Display',serif;font-size:34px;color:var(--dark);line-height:1.15;margin-bottom:9px;}
+.page-sub{font-size:15px;color:var(--text);line-height:1.65;max-width:640px;margin-bottom:30px;font-weight:600;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1A9090 0%,#2BBFBF 50%,#3DD4D4 100%);border-radius:22px;padding:0;color:white;display:flex;overflow:hidden;min-height:185px;margin-bottom:26px;position:relative;}
+.hero-left{flex:1;padding:40px 44px;position:relative;z-index:2;}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.28);border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;margin-bottom:16px;}
+.hero-h{font-family:'Playfair Display',serif;font-size:36px;line-height:1.15;margin-bottom:14px;}
+.hero-h em{font-style:italic;opacity:.88;}
+.hero-d{font-size:14.5px;line-height:1.6;opacity:.88;max-width:380px;font-weight:600;}
+.hero-right{width:240px;position:relative;flex-shrink:0;}
+.hc1{position:absolute;right:-40px;top:-40px;width:280px;height:280px;background:rgba(255,255,255,.07);border-radius:50%;}
+.hc2{position:absolute;right:20px;bottom:-60px;width:180px;height:180px;background:rgba(255,255,255,.05);border-radius:50%;}
+.hero-em{position:absolute;right:50px;top:50%;transform:translateY(-50%);font-size:90px;filter:drop-shadow(0 6px 20px rgba(0,0,0,.2));}
+
+/* PRE HERO (peach) */
+.hero.pre-hero{background:linear-gradient(135deg,#CC6600 0%,#FFAB76 60%,#FFD0A0 100%);}
+
+/* IN-CLASS HERO */
+.hero.in-hero{background:linear-gradient(135deg,#1A5080 0%,#2878B8 60%,#4A9AD4 100%);}
+
+/* HW HERO */
+.hero.hw-hero{background:linear-gradient(135deg,#059669 0%,#34D399 60%,#6EE7B7 100%);}
+
+/* STAT ROW */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-tile{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px 16px;text-align:center;transition:transform .2s,box-shadow .2s;}
+.stat-tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(43,191,191,.10);}
+.stat-ic{font-size:26px;margin-bottom:8px;}
+.stat-v{font-family:'Playfair Display',serif;font-size:26px;color:var(--teal-dark);margin-bottom:3px;}
+.stat-l{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.3;}
+
+/* WHITE CARD */
+.wcard{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:28px 30px;margin-bottom:18px;}
+.wcard.teal-l{border-left:4px solid var(--teal);}
+.wcard.coral-l{border-left:4px solid var(--coral);}
+.wcard.peach-l{border-left:4px solid var(--peach);}
+.wcard.gold-l{border-left:4px solid var(--gold);}
+.wcard.lav-l{border-left:4px solid var(--lavender);}
+.ctag{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.ctag.teal{color:var(--teal-dark)}.ctag.coral{color:var(--coral)}.ctag.peach{color:#CC6600}.ctag.gold{color:var(--gold)}.ctag.lav{color:var(--lavender)}
+.ch{font-family:'Playfair Display',serif;font-size:19px;color:var(--dark);margin-bottom:10px;}
+.cp{font-size:14.5px;line-height:1.7;color:var(--text);font-weight:600;}
+.cp+.cp{margin-top:12px;}
+
+/* STEPS */
+.steps{list-style:none;}
+.steps li{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text);line-height:1.5;font-weight:600;}
+.steps li:last-child{border-bottom:none;}
+.sdot{width:26px;height:26px;border-radius:8px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.sdot.pre{background:#FFF6EE;}
+.sdot.coral{background:var(--coral-soft);}
+
+/* INFO BOXES */
+.ibox{display:flex;gap:14px;align-items:flex-start;padding:18px 22px;border-radius:14px;margin-bottom:18px;font-size:14.5px;line-height:1.65;font-weight:600;}
+.ibox.teal{background:var(--teal-soft);color:var(--teal-dark);border:1px solid var(--teal-mid);}
+.ibox.coral{background:var(--coral-soft);color:#CC4433;border:1px solid #FFD0C8;}
+.ibox.peach{background:var(--peach-soft);color:#CC6600;border:1px solid #FFD8A8;}
+.ibox.lav{background:var(--lavender-soft);color:#6D28D9;border:1px solid #DDD0FC;}
+.ibox.mint{background:var(--mint-soft);color:#059669;border:1px solid #A7F3D0;}
+.ibox.gold{background:var(--gold-soft);color:#92400E;border:1px solid #FDE68A;}
+.ibox.rose{background:var(--rose-soft);color:#9D174D;border:1px solid #FBCFE8;}
+.ii{font-size:21px;flex-shrink:0;margin-top:1px;}
+
+/* GRIDS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px;}
+
+/* CLIENT CARDS */
+.cc{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:26px 22px;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;}
+.cc:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.08);}
+.cc-stripe{position:absolute;top:0;left:0;right:0;height:5px;border-radius:20px 20px 0 0;}
+.cc.mia .cc-stripe{background:linear-gradient(90deg,var(--teal),#5DDEDE);}
+.cc.sara .cc-stripe{background:linear-gradient(90deg,var(--coral),#FFA090);}
+.cc.elena .cc-stripe{background:linear-gradient(90deg,var(--peach),#FFD080);}
+.cc-av{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px;}
+.cc.mia .cc-av{background:var(--teal-soft);}
+.cc.sara .cc-av{background:var(--coral-soft);}
+.cc.elena .cc-av{background:var(--peach-soft);}
+.cc-name{font-family:'Playfair Display',serif;font-size:20px;color:var(--dark);margin-bottom:4px;}
+.cc-meta{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:12px;line-height:1.5;}
+.cc-pill{display:inline-block;border-radius:99px;padding:4px 13px;font-size:11px;font-weight:800;margin-bottom:14px;}
+.cc.mia .cc-pill{background:var(--teal-soft);color:var(--teal-dark);}
+.cc.sara .cc-pill{background:var(--coral-soft);color:#CC4433;}
+.cc.elena .cc-pill{background:var(--peach-soft);color:#CC6600;}
+.cc-q{font-size:13px;line-height:1.65;color:var(--text);font-style:italic;padding-top:12px;border-top:1px solid var(--border);font-weight:600;}
+
+/* TRANSCRIPT */
+.transcript{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:24px 28px;margin-bottom:18px;}
+.tr-speaker{font-size:10.5px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;margin-top:18px;}
+.tr-speaker:first-child{margin-top:0;}
+.tr-speaker.mia{color:var(--teal-dark);}
+.tr-speaker.sara{color:var(--coral);}
+.tr-speaker.elena{color:#CC6600;}
+.tr-text{font-size:14px;line-height:1.72;color:var(--text);font-weight:600;font-style:italic;}
+
+/* STATS */
+.stats-wrap{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:18px;}
+.stats-hd{background:var(--dark);display:grid;grid-template-columns:1fr 190px;padding:13px 22px;}
+.stats-hd span{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);}
+.srow{display:grid;grid-template-columns:1fr 190px;align-items:center;padding:13px 22px;border-bottom:1px solid var(--border);transition:background .15s;}
+.srow:hover{background:var(--bg);}
+.srow:last-child{border-bottom:none;}
+.srow.top{background:linear-gradient(90deg,#FFF0EE,var(--white));}
+.srow-l{font-size:13.5px;color:var(--text);font-weight:700;}
+.srow.top .srow-l{color:var(--coral);font-weight:800;}
+.bar-w{display:flex;align-items:center;gap:9px;}
+.bar{height:8px;border-radius:99px;background:var(--teal);}
+.srow.top .bar{background:linear-gradient(90deg,var(--coral),#FFB0A0);}
+.bnum{font-size:13.5px;font-weight:800;color:var(--teal-dark);white-space:nowrap;}
+.srow.top .bnum{color:var(--coral);}
+
+/* MSG CARDS */
+.mc{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px 18px;transition:box-shadow .2s;}
+.mc:hover{box-shadow:0 6px 20px rgba(0,0,0,.07);}
+.mc-top{display:flex;align-items:center;gap:9px;margin-bottom:12px;}
+.mc-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.mc-av.mia{background:var(--teal-soft);}
+.mc-av.sara{background:var(--coral-soft);}
+.mc-av.elena{background:var(--peach-soft);}
+.mc-n{font-weight:800;font-size:13.5px;color:var(--dark);}
+.mc-t{font-size:11px;color:var(--muted);margin-left:auto;font-weight:700;}
+.mc-bub{background:var(--bg);border-radius:4px 13px 13px 13px;padding:13px 15px;font-size:13px;line-height:1.65;color:var(--text);font-style:italic;font-weight:600;border:1px solid var(--border);}
+
+/* ANALYSIS TABLE */
+.atbl{width:100%;border-collapse:collapse;background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-bottom:18px;}
+.atbl thead tr{background:var(--dark);}
+.atbl thead th{color:rgba(255,255,255,.7);font-size:11px;font-weight:700;letter-spacing:.8px;padding:12px 18px;text-align:left;}
+.atbl tbody tr{border-bottom:1px solid var(--border);}
+.atbl tbody tr:last-child{border-bottom:none;}
+.atbl tbody tr:hover{background:var(--bg);}
+.atbl tbody td{padding:14px 18px;font-size:13.5px;color:var(--text);font-weight:700;}
+.atbl tbody td:first-child{font-weight:800;color:var(--dark);}
+.atbl .tdinput{background:var(--bg);border-radius:8px;min-height:40px;width:100%;}
+
+/* PHASE CARDS */
+.pc{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px 18px;transition:transform .2s,box-shadow .2s;}
+.pc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(43,191,191,.09);}
+.pc.accent{background:linear-gradient(135deg,var(--teal),#3DD4D4);border-color:transparent;}
+.pnum{width:32px;height:32px;border-radius:9px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--teal-dark);margin-bottom:10px;}
+.pc.accent .pnum{background:rgba(255,255,255,.2);color:white;}
+.ptitle{font-weight:800;font-size:13.5px;color:var(--dark);margin-bottom:5px;}
+.pc.accent .ptitle{color:white;}
+.pbody{font-size:12.5px;color:var(--muted);line-height:1.6;font-weight:600;}
+.pc.accent .pbody{color:rgba(255,255,255,.8);}
+
+/* LANG CHECKLIST */
+.lang-tbl{width:100%;border-collapse:collapse;background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-bottom:18px;}
+.lang-tbl thead tr{background:var(--teal);}
+.lang-tbl thead th{color:white;font-size:11px;font-weight:700;letter-spacing:.5px;padding:12px 18px;text-align:left;}
+.lang-tbl tbody tr{border-bottom:1px solid var(--border);}
+.lang-tbl tbody tr:last-child{border-bottom:none;}
+.lang-tbl tbody td{padding:13px 18px;font-size:13px;color:var(--text);font-weight:600;}
+.lang-tbl tbody td:first-child{font-weight:800;color:var(--dark);}
+
+/* WRITING BOX */
+.write-box{background:var(--bg);border:2px dashed var(--border);border-radius:14px;padding:20px 22px;min-height:120px;margin-bottom:18px;font-size:14px;color:var(--muted);font-weight:600;line-height:1.6;}
+
+/* REFLECT TABLE */
+.ref-tbl{width:100%;border-collapse:collapse;background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-bottom:18px;}
+.ref-tbl thead tr{background:var(--dark);}
+.ref-tbl thead th{color:rgba(255,255,255,.7);font-size:11px;font-weight:700;letter-spacing:.8px;padding:12px 18px;text-align:left;}
+.ref-tbl tbody tr{border-bottom:1px solid var(--border);}
+.ref-tbl tbody tr:last-child{border-bottom:none;}
+.ref-tbl tbody td{padding:13px 18px;font-size:13.5px;font-weight:700;color:var(--text);}
+.ref-tbl tbody td:first-child{color:var(--dark);font-weight:800;}
+.stars{display:flex;gap:5px;}
+.star{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;transition:all .15s;}
+.star:hover,.star.on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);}
+
+/* Q BOXES */
+.qbox{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;}
+.qnum{width:28px;height:28px;border-radius:8px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--teal-dark);flex-shrink:0;}
+.qnum.pre{background:#FFF6EE;color:#CC6600;}
+.qtext{font-size:14px;line-height:1.65;color:var(--text);font-weight:700;}
+
+/* BOTTOM NAV */
+.bottom-nav{background:var(--white);border-top:1px solid var(--border);padding:13px 48px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.sl-info{font-size:12.5px;font-weight:700;color:var(--muted);}
+.btns{display:flex;gap:10px;}
+.btn{display:flex;align-items:center;gap:7px;padding:9px 22px;border-radius:11px;font-family:'Nunito',sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all .2s;}
+.btn-o{background:var(--white);color:var(--text);border:1.5px solid var(--border);}
+.btn-o:hover{border-color:var(--teal);color:var(--teal-dark);background:var(--teal-soft);}
+.btn-f{background:linear-gradient(135deg,var(--teal),#3DD4D4);color:white;box-shadow:0 4px 12px rgba(43,191,191,.32);}
+.btn-f:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(43,191,191,.42);}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important;}
+
+
+/* ═══ INTERACTIVE ELEMENTS ═══ */
+.radio-group{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px;}
+.radio-opt{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:10px;border:1.5px solid var(--border);cursor:pointer;font-size:13px;font-weight:700;color:var(--text);transition:all .18s;background:var(--white);}
+.radio-opt:hover{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark);}
+.radio-opt input{display:none;}
+.radio-opt.selected{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark);}
+.radio-opt.correct{border-color:var(--mint)!important;background:var(--mint-soft)!important;color:#059669!important;}
+.radio-opt.wrong{border-color:var(--coral)!important;background:var(--coral-soft)!important;color:#CC4433!important;}
+
+.txt-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;color:var(--dark);background:var(--white);resize:none;transition:border-color .18s;outline:none;}
+.txt-input:focus{border-color:var(--teal);background:var(--teal-soft);}
+.txt-input::placeholder{color:var(--muted);}
+
+.td-input{width:100%;border:none;border-radius:8px;padding:8px 10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:var(--dark);background:var(--bg);transition:background .18s;outline:none;}
+.td-input:focus{background:var(--teal-soft);}
+.td-input::placeholder{color:var(--muted);}
+
+.sel-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--dark);background:var(--white);outline:none;cursor:pointer;transition:border-color .18s;}
+.sel-input:focus{border-color:var(--teal);}
+
+.gap{display:inline-block;min-width:110px;border-bottom:2.5px solid var(--teal);padding:2px 8px;background:var(--teal-soft);border-radius:6px 6px 0 0;font-size:14px;font-weight:700;color:var(--dark);outline:none;transition:all .18s;}
+.gap:focus{background:var(--teal-mid);border-color:var(--teal-dark);}
+.gap::placeholder{color:var(--muted);font-weight:400;}
+.gap.correct{background:var(--mint-soft);border-color:var(--mint);color:#059669;}
+.gap.wrong{background:var(--coral-soft);border-color:var(--coral);color:#CC4433;}
+
+.check-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#3DD4D4);color:white;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;border:none;box-shadow:0 3px 10px rgba(43,191,191,.28);transition:all .2s;margin-top:14px;}
+.check-btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(43,191,191,.38);}
+
+.match-container{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px;}
+.match-col{display:flex;flex-direction:column;gap:8px;}
+.match-col-title{font-size:10.5px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.match-item{padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);font-size:13.5px;font-weight:700;background:var(--white);cursor:grab;transition:all .18s;user-select:none;}
+.match-item:hover{border-color:var(--teal);background:var(--teal-soft);}
+.match-item.dragging{opacity:.5;transform:scale(.97);}
+.match-item.drag-over{border-color:var(--teal);background:var(--teal-soft);border-style:dashed;}
+.match-item.matched-correct{border-color:var(--mint);background:var(--mint-soft);color:#059669;cursor:default;}
+.match-item.matched-wrong{border-color:var(--coral);background:var(--coral-soft);color:#CC4433;}
+.match-slot{padding:12px 16px;border-radius:12px;border:2px dashed var(--border);font-size:13.5px;font-weight:700;color:var(--muted);background:var(--bg);min-height:48px;transition:all .18s;display:flex;align-items:center;}
+.match-slot.drag-over{border-color:var(--teal);background:var(--teal-soft);}
+.match-slot.filled{border-style:solid;border-color:var(--border);background:var(--white);color:var(--dark);}
+
+.result-msg{display:none;padding:12px 16px;border-radius:10px;font-size:13.5px;font-weight:700;margin-top:10px;}
+.result-msg.correct{background:var(--mint-soft);color:#059669;border:1px solid #A7F3D0;}
+.result-msg.partial{background:var(--gold-soft);color:#92400E;border:1px solid #FDE68A;}
+.result-msg.wrong{background:var(--coral-soft);color:#CC4433;border:1px solid #FFD0C8;}
+/* Blobs */
+.blob1{position:fixed;top:-80px;left:220px;width:200px;height:200px;background:var(--teal-soft);border-radius:50%;z-index:-1;pointer-events:none;}
+.blob2{position:fixed;bottom:-60px;right:100px;width:160px;height:160px;background:var(--coral-soft);border-radius:50%;z-index:-1;pointer-events:none;}
+
+/* CHECKLIST tick */
+.cklist{list-style:none;}
+.cklist li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;font-weight:600;color:var(--text);}
+.cklist li:last-child{border-bottom:none;}
+.ck-box{width:22px;height:22px;border-radius:6px;border:2px solid var(--teal-mid);background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:1px;cursor:pointer;}
+.ck-box:hover{background:var(--teal);color:white;}
+</style>
+</head>
+<body>
+<div class="blob1"></div><div class="blob2"></div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-logo">🌿</div>
+    <div>
+      <div class="brand-name">Tender Roots — Doula English</div>
+      <div class="brand-sub">Unit 1 Workshop · Your First Real Client</div>
+    </div>
+  </div>
+  <div class="prog-pill">
+    <div class="prog-bar"><div class="prog-fill" id="pf" style="width:8%"></div></div>
+    <div class="prog-txt" id="pt">1 / 12</div>
+  </div>
+</div>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-section">Navigation</div>
+
+  <div class="sb-phase"><span class="phase-pill pre">📋 Pre-Class</span></div>
+
+  <div class="nav-item active" onclick="g(0)" id="n0">
+    <div class="nav-bul">🏠</div>
+    <div class="nav-info"><div class="nav-t">Welcome</div><div class="nav-s">Overview & goals</div></div>
+    <div class="nav-ck" id="c0"></div>
+  </div>
+  <div class="nav-item" onclick="g(1)" id="n1">
+    <div class="nav-bul">📖</div>
+    <div class="nav-info"><div class="nav-t">Read the Profiles</div><div class="nav-s">Mia · Sara · Elena</div></div>
+    <div class="nav-ck" id="c1"></div>
+  </div>
+  <div class="nav-item" onclick="g(2)" id="n2">
+    <div class="nav-bul">🎧</div>
+    <div class="nav-info"><div class="nav-t">Listening Task</div><div class="nav-s">Audio instructions</div></div>
+    <div class="nav-ck" id="c2"></div>
+  </div>
+  <div class="nav-item" onclick="g(3)" id="n3">
+    <div class="nav-bul">✏️</div>
+    <div class="nav-info"><div class="nav-t">Preparation Questions</div><div class="nav-s">Write before lesson</div></div>
+    <div class="nav-ck" id="c3"></div>
+  </div>
+
+  <div class="sb-divider"></div>
+  <div class="sb-phase"><span class="phase-pill in">🏫 In-Class</span></div>
+
+  <div class="nav-item" onclick="g(4)" id="n4">
+    <div class="nav-bul">🌿</div>
+    <div class="nav-info"><div class="nav-t">Stage 1 · Setup</div><div class="nav-s">Background & your role</div></div>
+    <div class="nav-ck" id="c4"></div>
+  </div>
+  <div class="nav-item" onclick="g(5)" id="n5">
+    <div class="nav-bul">💬</div>
+    <div class="nav-info"><div class="nav-t">Stage 2 · Discussion</div><div class="nav-s">Review + listen again</div></div>
+    <div class="nav-ck" id="c5"></div>
+  </div>
+  <div class="nav-item" onclick="g(6)" id="n6">
+    <div class="nav-bul">🔍</div>
+    <div class="nav-info"><div class="nav-t">Stage 2 · Language</div><div class="nav-s">Analysis questions</div></div>
+    <div class="nav-ck" id="c6"></div>
+  </div>
+  <div class="nav-item" onclick="g(7)" id="n7">
+    <div class="nav-bul">📊</div>
+    <div class="nav-info"><div class="nav-t">Stage 3 · Data</div><div class="nav-s">Why women don't hire</div></div>
+    <div class="nav-ck" id="c7"></div>
+  </div>
+  <div class="nav-item" onclick="g(8)" id="n8">
+    <div class="nav-bul">💌</div>
+    <div class="nav-info"><div class="nav-t">Stage 3 · Messages</div><div class="nav-s">Decide & analyse</div></div>
+    <div class="nav-ck" id="c8"></div>
+  </div>
+  <div class="nav-item" onclick="g(9)" id="n9">
+    <div class="nav-bul">🎭</div>
+    <div class="nav-info"><div class="nav-t">Stage 4 · Roleplay</div><div class="nav-s">First consultation</div></div>
+    <div class="nav-ck" id="c9"></div>
+  </div>
+  <div class="nav-item" onclick="g(10)" id="n10">
+    <div class="nav-bul">✉️</div>
+    <div class="nav-info"><div class="nav-t">Stage 4 · Writing</div><div class="nav-s">Follow-up message</div></div>
+    <div class="nav-ck" id="c10"></div>
+  </div>
+
+  <div class="sb-divider"></div>
+  <div class="sb-phase"><span class="phase-pill hw">📚 Homework</span></div>
+
+  <div class="nav-item" onclick="g(11)" id="n11">
+    <div class="nav-bul">🌙</div>
+    <div class="nav-info"><div class="nav-t">Homework + Reflection</div><div class="nav-s">3 messages + self-rate</div></div>
+    <div class="nav-ck" id="c11"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="ms">
+
+<!-- ═══ SLIDE 0: WELCOME ═══ -->
+<div class="slide active" id="s0">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Unit 1 · Workshop</div>
+      <div class="hero-h">Your First<br><em>Real Client</em></div>
+      <div class="hero-d">Step into a real scenario, analyse authentic client communication, and conduct your first consultation in English.</div>
+    </div>
+    <div class="hero-right"><div class="hc1"></div><div class="hc2"></div><div class="hero-em">🌸</div></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-tile"><div class="stat-ic">⏱️</div><div class="stat-v">75</div><div class="stat-l">minutes in class</div></div>
+    <div class="stat-tile"><div class="stat-ic">🎯</div><div class="stat-v">4</div><div class="stat-l">skills practiced</div></div>
+    <div class="stat-tile"><div class="stat-ic">👩</div><div class="stat-v">3</div><div class="stat-l">client types</div></div>
+    <div class="stat-tile"><div class="stat-ic">📋</div><div class="stat-v">4</div><div class="stat-l">workshop stages</div></div>
+  </div>
+  <div class="two-col">
+    <div class="wcard teal-l">
+      <div class="ctag teal">📋 Pre-Class — At Home</div>
+      <ul class="steps">
+        <li><span class="sdot pre">📖</span>Read three client profiles</li>
+        <li><span class="sdot pre">🎧</span>Listen to three audio messages (twice)</li>
+        <li><span class="sdot pre">✏️</span>Answer 4 preparation questions in writing</li>
+        <li><span class="sdot pre">✅</span>Bring your written answers to the lesson</li>
+      </ul>
+    </div>
+    <div class="wcard coral-l">
+      <div class="ctag coral">🏫 In-Class — With Teacher</div>
+      <ul class="steps">
+        <li><span class="sdot coral">💬</span>Discuss your pre-class answers</li>
+        <li><span class="sdot coral">🔍</span>Deep language analysis</li>
+        <li><span class="sdot coral">📊</span>Real data — make a decision</li>
+        <li><span class="sdot coral">🎭</span>First consultation roleplay</li>
+        <li><span class="sdot coral">✉️</span>Write a professional follow-up message</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 1: READ PROFILES ═══ -->
+<div class="slide" id="s1">
+  <div class="eyebrow pre">📖 Pre-Class · Section 0A</div>
+  <div class="page-title">Read the Client Profiles</div>
+  <div class="page-sub">Three women have registered for a Tender Roots group session. Read their registration messages carefully before you listen.</div>
+  <div class="ibox peach"><div class="ii">📌</div><div>Read each profile carefully. As you read, think: <strong>What does this woman really need? What is she afraid of?</strong></div></div>
+  <div class="three-col">
+    <div class="cc mia">
+      <div class="cc-stripe"></div>
+      <div class="cc-av">🌊</div>
+      <div class="cc-name">Mia</div>
+      <div class="cc-meta">27 years old · 8 weeks pregnant<br>First pregnancy · Works from home · Lives alone</div>
+      <div class="cc-pill">Worrier</div>
+      <div class="cc-q">"I am only eight weeks pregnant and honestly... I don't know how I'm going to get through this. I wake up every morning feeling sick — like, every single morning. My back aches all the time, this dull constant back ache, and I can't sit at my desk at work. I couldn't focus at work at all this week. Oh god, the fatigue. These waves of fatigue that just come and go — I'll feel okay for an hour and then it hits me again. And then I go online and read things and I get even more anxious. I keep thinking — is this normal or is something actually wrong? I want this baby so much but hell, right now my body just feels like it's not mine anymore."</div>
+    </div>
+    <div class="cc sara">
+      <div class="cc-stripe"></div>
+      <div class="cc-av">📋</div>
+      <div class="cc-name">Sara</div>
+      <div class="cc-meta">34 years old · 11 weeks pregnant<br>Second pregnancy · Very organised · Has researched everything</div>
+      <div class="cc-pill">Researcher</div>
+      <div class="cc-q">"I'm eight weeks pregnant and I had my first appointment last week. The ultrasound was fine — strong heartbeat, everything measured perfectly. But then the doctor said something that scared me and she wasn't even sure herself. She didn't explain properly, she didn't answer my questions, she just kind of... left. I mean, what the hell? I went home and spent the whole night researching everything myself. I don't want general reassurance — I need specific information. What questions should I actually be asking? What should I expect? I feel like if I don't prepare for everything myself, no one else is going to do it for me."</div>
+    </div>
+    <div class="cc elena">
+      <div class="cc-stripe"></div>
+      <div class="cc-av">🌸</div>
+      <div class="cc-name">Elena</div>
+      <div class="cc-meta">31 years old · 6 weeks pregnant<br>First pregnancy · Has a loving partner</div>
+      <div class="cc-pill">Overwhelmed</div>
+      <div class="cc-q">"I'm... I don't really know why I'm writing this, to be honest. I'm eleven weeks pregnant and I thought I would feel excited but I just feel confused. And kind of scared. It's not that I don't want this baby — I do, I really do. But I feel so detached from it all. Like, I can't wrap my head around the fact that my whole life is going to change. And lately I get this sudden anxiety — it just comes from nowhere. Damn. I cried three times yesterday and I don't even know why. Everyone around me seems so confident and happy and I just feel completely lost. Is this normal? Am I supposed to feel this way?"</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 2: LISTENING ═══ -->
+<div class="slide" id="s2">
+  <div class="eyebrow pre">🎧 Pre-Class · Section 0B</div>
+  <div class="page-title">Listening Task</div>
+  <div class="page-sub">Listen to each woman's audio message. These are the same women from the profiles — now you will hear how they sound.</div>
+  <div class="ibox teal"><div class="ii">🎧</div><div><strong>Listen twice.</strong> First time — just listen. Second time — take notes in the table below.</div></div>
+  <div class="three-col" style="margin-bottom:22px;">
+    <div class="wcard teal-l" style="text-align:center;padding:24px 18px;">
+      <div style="font-size:36px;margin-bottom:10px;">🌊</div>
+      <div style="font-weight:800;font-size:15px;margin-bottom:4px;">Mia</div>
+      <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:14px;">8 weeks · First pregnancy</div>
+      <div style="background:var(--teal-soft);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--teal-dark);">🔊 Mia_message.mp3</div>
+    </div>
+    <div class="wcard coral-l" style="text-align:center;padding:24px 18px;">
+      <div style="font-size:36px;margin-bottom:10px;">📋</div>
+      <div style="font-weight:800;font-size:15px;margin-bottom:4px;">Sara</div>
+      <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:14px;">11 weeks · Second pregnancy</div>
+      <div style="background:var(--coral-soft);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--coral);">🔊 Sara_message.mp3</div>
+    </div>
+    <div class="wcard peach-l" style="text-align:center;padding:24px 18px;">
+      <div style="font-size:36px;margin-bottom:10px;">🌸</div>
+      <div style="font-weight:800;font-size:15px;margin-bottom:4px;">Elena</div>
+      <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:14px;">6 weeks · First pregnancy</div>
+      <div style="background:var(--peach-soft);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;color:#CC6600;">🔊 Elena_message.mp3</div>
+    </div>
+  </div>
+  <div class="wcard" style="margin-bottom:18px;">
+    <div class="ctag teal">While you listen — take notes</div>
+    <table class="atbl" style="margin-bottom:0;">
+      <thead><tr><th style="width:80px;"></th><th>How does she sound emotionally?</th><th>What is she really asking for?</th><th>What does she NOT say directly?</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--teal-dark);">MIA</td><td><input class="td-input" placeholder="e.g. scared, anxious..."></td><td><input class="td-input" placeholder="e.g. normalisation"></td><td><input class="td-input" placeholder="e.g. reassurance"></td></tr>
+        <tr><td style="color:var(--coral);">SARA</td><td><input class="td-input" placeholder="e.g. frustrated, controlled..."></td><td><input class="td-input" placeholder="e.g. specific info"></td><td><input class="td-input" placeholder="e.g. fear of losing control"></td></tr>
+        <tr><td style="color:#CC6600;">ELENA</td><td><input class="td-input" placeholder="e.g. detached, lost..."></td><td><input class="td-input" placeholder="e.g. connection"></td><td><input class="td-input" placeholder="e.g. permission to feel"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 3: PREP QUESTIONS ═══ -->
+<div class="slide" id="s3">
+  <div class="eyebrow pre">✏️ Pre-Class · Section 0C</div>
+  <div class="page-title">Preparation Questions</div>
+  <div class="page-sub">Write your answers before the lesson. Bring them with you. There are no perfect answers — your teacher wants to see how you think.</div>
+  <div class="ibox gold"><div class="ii">⚠️</div><div><strong>Do not skip the writing step.</strong> Your teacher will build the in-class discussion around your answers.</div></div>
+
+  <div class="qbox"><div class="qnum pre">P1</div><div class="qtext">What client type is each woman? Choose the correct answer.<br><br>
+  <strong>Mia</strong>
+  <div class="radio-group" id="rg-mia">
+    <label class="radio-opt" onclick="selectRadio(this,'mia','Worrier')"><span>Worrier</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'mia','Researcher')"><span>Researcher</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'mia','Overwhelmed')"><span>Overwhelmed</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'mia','Controller')"><span>Controller</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'mia','Reserved')"><span>Reserved</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'mia','Grounded')"><span>Grounded</span></label>
+  </div>
+  <textarea class="txt-input" rows="2" placeholder="Explain your choice in one sentence..."></textarea>
+  <br><br>
+  <strong>Sara</strong>
+  <div class="radio-group" id="rg-sara">
+    <label class="radio-opt" onclick="selectRadio(this,'sara','Worrier')"><span>Worrier</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'sara','Researcher')"><span>Researcher</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'sara','Overwhelmed')"><span>Overwhelmed</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'sara','Controller')"><span>Controller</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'sara','Reserved')"><span>Reserved</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'sara','Grounded')"><span>Grounded</span></label>
+  </div>
+  <textarea class="txt-input" rows="2" placeholder="Explain your choice in one sentence..."></textarea>
+  <br><br>
+  <strong>Elena</strong>
+  <div class="radio-group" id="rg-elena">
+    <label class="radio-opt" onclick="selectRadio(this,'elena','Worrier')"><span>Worrier</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'elena','Researcher')"><span>Researcher</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'elena','Overwhelmed')"><span>Overwhelmed</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'elena','Controller')"><span>Controller</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'elena','Reserved')"><span>Reserved</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'elena','Grounded')"><span>Grounded</span></label>
+  </div>
+  <textarea class="txt-input" rows="2" placeholder="Explain your choice in one sentence..."></textarea>
+  <br>
+  <button class="check-btn" onclick="checkP1()">✓ Check Answers</button>
+  <div class="result-msg" id="p1-result"></div>
+  </div></div>
+
+  <div class="qbox"><div class="qnum pre">P2</div><div class="qtext">Find ONE phrase in each message that tells you how the woman is feeling emotionally. Write it down and name the emotion.
+  <table class="atbl" style="margin-top:14px;margin-bottom:0;">
+    <thead><tr><th>Client</th><th>Phrase from the message</th><th>Emotion</th></tr></thead>
+    <tbody>
+      <tr><td>Mia</td><td><input class="td-input" placeholder="Copy the phrase..."></td><td><input class="td-input" placeholder="e.g. anxiety"></td></tr>
+      <tr><td>Sara</td><td><input class="td-input" placeholder="Copy the phrase..."></td><td><input class="td-input" placeholder="e.g. frustration"></td></tr>
+      <tr><td>Elena</td><td><input class="td-input" placeholder="Copy the phrase..."></td><td><input class="td-input" placeholder="e.g. confusion"></td></tr>
+    </tbody>
+  </table></div></div>
+
+  <div class="qbox"><div class="qnum pre">P3</div><div class="qtext">Which woman needs the most <strong>emotional support</strong> right now — and which needs the most <strong>practical information</strong>? They might be different. Explain in 2–3 sentences.<br><br>
+  <textarea class="txt-input" rows="4" placeholder="Write your answer here..."></textarea></div></div>
+
+  <div class="qbox"><div class="qnum pre">P4</div><div class="qtext">Is there anything in any of the messages that crosses into <strong>medical advice territory</strong> — something you as a doula could NOT respond to directly? Mark it and explain why.<br><br>
+  <textarea class="txt-input" rows="4" placeholder="Write your answer here..."></textarea></div></div>
+
+  <div class="ibox mint"><div class="ii">✅</div><div><strong>Before your lesson, check:</strong> ☐ Read all profiles &nbsp; ☐ Listened twice &nbsp; ☐ Answered all 4 questions &nbsp; ☐ Notes ready to discuss</div></div>
+</div>
+
+<!-- ═══ SLIDE 4: STAGE 1 SETUP ═══ -->
+<div class="slide" id="s4">
+  <div class="hero in-hero">
+    <div class="hero-left">
+      <div class="hero-tag">🏫 In-Class Begins</div>
+      <div class="hero-h">Stage 1<br><em>The Setup</em></div>
+      <div class="hero-d">Background · Your Role · The Challenge</div>
+    </div>
+    <div class="hero-right"><div class="hc1"></div><div class="hc2"></div><div class="hero-em">🌿</div></div>
+  </div>
+  <div class="wcard teal-l">
+    <div class="ctag teal">🌿 About Tender Roots</div>
+    <div class="cp"><strong>Tender Roots</strong> is a non-profit organisation that supports pregnant women and new families across Italy. They provide free group consultations where families can ask questions, share experiences, and receive guidance from birth professionals.</div>
+    <div class="cp" style="margin-top:12px;">Sessions cover early pregnancy, birth preparation, emotional wellbeing, and postnatal support. Volunteer specialists — midwives, nutritionists, and birth educators — lead the sessions in local community centres and online.</div>
+  </div>
+  <div class="two-col">
+    <div class="wcard coral-l">
+      <div class="ctag coral">📧 Email You Received This Morning</div>
+      <div class="cp" style="font-style:italic;">"Dear [Name], we would like to invite you to observe our upcoming group consultation session as a guest doula. This session will include three first-trimester clients. You are welcome to introduce yourself briefly at the close of the session. We look forward to having you with us."<br><br>— Tender Roots Team</div>
+    </div>
+    <div class="wcard gold-l">
+      <div class="ctag gold">🎯 Your Challenge Before You Begin</div>
+      <div class="cp">Think about this question as you observe: <strong>Which client might benefit most from doula support — and how would you approach her?</strong></div>
+      <div style="margin-top:14px;" class="ibox teal" style="margin-bottom:0;"><div class="ii">💡</div><div style="font-size:13px;">Remember: you are not there to give advice during the session. You are there to <strong>listen and observe</strong>.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 5: STAGE 2A — DISCUSSION ═══ -->
+<div class="slide" id="s5">
+  <div class="eyebrow">💬 Stage 2 · In-Class Analysis</div>
+  <div class="page-title">Review Your Pre-Class Notes</div>
+  <div class="page-sub">Start here. Share your written answers with your teacher. Discuss for 5 minutes before moving to the transcript.</div>
+  <div class="ibox teal"><div class="ii">🎯</div><div><strong>Opening discussion (5 min):</strong><br>→ What client type did you assign to each woman — and why?<br>→ Did anything in the audio surprise you compared to the written message?<br>→ Which phrase stayed with you the most — and why?</div></div>
+  <div class="wcard">
+    <div class="ctag teal">🎧 Transcript — Three Client Messages</div>
+    <div class="transcript">
+      <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:12px;">🖊 Fill in the missing words as you listen. Key vocabulary from Unit 1 has been removed.</div>
+      <div class="tr-speaker mia">MIA</div>
+      <div class="tr-text">I am only eight weeks pregnant and honestly... I don't know how I'm going to get through this. I wake up every morning feeling sick — like, every single morning. My back <input class="gap" size="5" placeholder="..." data-answer="aches"> all the time, this <input class="gap" size="6" placeholder="..." data-answer="dull"> constant back ache, and I can't sit at my desk at work. I couldn't <input class="gap" size="7" placeholder="..." data-answer="focus"> at work at all this week. Oh god, the fatigue. These <input class="gap" size="6" placeholder="..." data-answer="waves"> of fatigue that just come and go — I'll feel okay for an hour and then it hits me again. And then I go online and read things and I get even more <input class="gap" size="8" placeholder="..." data-answer="anxious">. I keep thinking — is this normal or is something actually wrong? I want this baby so much but hell, right now my body just feels like it's not mine anymore.</div>
+      <div class="tr-speaker sara">SARA</div>
+      <div class="tr-text">I'm eight weeks pregnant and I had my first appointment last week. The ultrasound was fine — strong heartbeat, everything measured perfectly. But then the doctor said something that <input class="gap" size="7" placeholder="..." data-answer="scared"> me and she wasn't even sure herself. She didn't explain properly, she didn't answer my questions, she just kind of... left. I mean, what the hell? I went home and spent the whole night <input class="gap" size="11" placeholder="..." data-answer="researching"> everything myself. I don't want general <input class="gap" size="11" placeholder="..." data-answer="reassurance"> — I need <input class="gap" size="8" placeholder="..." data-answer="specific"> information. What questions should I actually be asking? What should I expect? I feel like if I don't <input class="gap" size="8" placeholder="..." data-answer="prepare"> for everything myself, no one else is going to do it for me.</div>
+      <div class="tr-speaker elena">ELENA</div>
+      <div class="tr-text">I'm... I don't really know why I'm writing this, to be honest. I'm eleven weeks pregnant and I thought I would feel excited but I just feel <input class="gap" size="8" placeholder="..." data-answer="confused">. And kind of scared. It's not that I don't want this baby — I do, I really do. But I feel so <input class="gap" size="8" placeholder="..." data-answer="detached"> from it all. Like, I can't <input class="gap" size="5" placeholder="..." data-answer="wrap"> my head around the fact that my whole life is going to change. And lately I get this sudden <input class="gap" size="8" placeholder="..." data-answer="anxiety"> — it just comes from nowhere. Damn. I cried three times yesterday and I don't even know why. Everyone around me seems so confident and happy and I just feel completely <input class="gap" size="5" placeholder="..." data-answer="lost">. Is this normal? Am I supposed to feel this way?</div>
+      <button class="check-btn" onclick="checkGaps()">✓ Check My Answers</button>
+      <div class="result-msg" id="gaps-result"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 6: LANGUAGE ANALYSIS ═══ -->
+<div class="slide" id="s6">
+  <div class="eyebrow">🔍 Stage 2 · Language Analysis</div>
+  <div class="page-title">What Do the Words Tell You?</div>
+  <div class="page-sub">Focus on language now — not just content. Your teacher will guide you through these questions after playing the messages again.</div>
+
+  <div class="qbox"><div class="qnum">Q1</div><div class="qtext">Mia uses <strong>three different words</strong> to describe physical sensations. Find them and write them below.<br><br>
+  Word 1: <input class="gap" size="10" placeholder="..."> &nbsp; Word 2: <input class="gap" size="10" placeholder="..."> &nbsp; Word 3: <input class="gap" size="10" placeholder="..."><br><br>
+  Which one is a Unit 1 collocation? <input class="gap" size="12" placeholder="collocation..."> + <input class="gap" size="12" placeholder="collocates with...">
+  </div></div>
+  <div class="qbox"><div class="qnum">Q2</div><div class="qtext">Sara never uses the word <em>'anxious'</em> or <em>'scared'</em> — but she is. Find TWO language clues from her message that reveal her emotional state.<br><br>
+  Clue 1: <textarea class="txt-input" rows="2" placeholder="Quote the phrase and explain..."></textarea>
+  Clue 2: <textarea class="txt-input" rows="2" placeholder="Quote the phrase and explain..."></textarea>
+  </div></div>
+  <div class="qbox"><div class="qnum">Q3</div><div class="qtext">Elena says <em>'I don't really know why I'm writing this.'</em> What is the real reason she is writing? What does this tell you about what she needs?<br><br>
+  <textarea class="txt-input" rows="3" placeholder="Write your answer in 2–3 sentences..."></textarea>
+  </div></div>
+
+  <div class="wcard" style="margin-bottom:18px;">
+    <div class="ctag teal">🔗 Match — Connect each phrase to the woman who said it</div>
+    <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:14px;">Drag each phrase to the correct name — or select from the dropdown</div>
+    <table class="atbl" style="margin-bottom:0;">
+      <thead><tr><th>Phrase</th><th>Who said it?</th></tr></thead>
+      <tbody>
+        <tr><td><em>"these waves of fatigue that just come and go"</em></td><td><select class="sel-input"><option value="">Choose...</option><option>Mia</option><option>Sara</option><option>Elena</option></select></td></tr>
+        <tr><td><em>"I don't want general reassurance"</em></td><td><select class="sel-input"><option value="">Choose...</option><option>Mia</option><option>Sara</option><option>Elena</option></select></td></tr>
+        <tr><td><em>"I feel so detached from it all"</em></td><td><select class="sel-input"><option value="">Choose...</option><option>Mia</option><option>Sara</option><option>Elena</option></select></td></tr>
+        <tr><td><em>"I couldn't focus at work at all this week"</em></td><td><select class="sel-input"><option value="">Choose...</option><option>Mia</option><option>Sara</option><option>Elena</option></select></td></tr>
+        <tr><td><em>"if I don't prepare for everything myself, no one else will"</em></td><td><select class="sel-input"><option value="">Choose...</option><option>Mia</option><option>Sara</option><option>Elena</option></select></td></tr>
+        <tr><td><em>"I cried three times yesterday and I don't even know why"</em></td><td><select class="sel-input"><option value="">Choose...</option><option>Mia</option><option>Sara</option><option>Elena</option></select></td></tr>
+      </tbody>
+    </table>
+    <button class="check-btn" onclick="checkMatch()">✓ Check Answers</button>
+    <div class="result-msg" id="match-result"></div>
+  </div>
+
+  <div class="ibox lav"><div class="ii">🔑</div><div><strong>Kaverzniy question:</strong> Elena asks — <em>'Is this normal?'</em> Can you answer that question as a doula? What can you say — and what can you NOT say? Why?</div></div>
+
+  <div class="ibox teal"><div class="ii">💬</div><div><strong>Discussion:</strong> Compare the three women. Which one uses the most emotional vocabulary? Which one hides her emotions behind practical language? Which one doesn't have language for what she feels at all?</div></div>
+</div>
+
+<!-- ═══ SLIDE 7: DATA ═══ -->
+<div class="slide" id="s7">
+  <div class="eyebrow">📊 Stage 3 · Analytic Task</div>
+  <div class="page-title">Why Women Don't Hire a Doula</div>
+  <div class="page-sub">Real data from a national survey of 1,015 women. What does this tell you about how to introduce yourself as a doula?</div>
+  <div class="stats-wrap">
+    <div class="stats-hd"><span>Reason women did not hire a doula</span><span>% of respondents</span></div>
+    <div class="srow top"><div class="srow-l">💰 Too expensive — insurance doesn't cover it</div><div class="bar-w"><div class="bar" style="width:141px;"></div><span class="bnum">47%</span></div></div>
+    <div class="srow"><div class="srow-l">🤷 Didn't know what a doula does</div><div class="bar-w"><div class="bar" style="width:120px;"></div><span class="bnum">40%</span></div></div>
+    <div class="srow"><div class="srow-l">📅 Timing, availability or inconvenience</div><div class="bar-w"><div class="bar" style="width:120px;"></div><span class="bnum">40%</span></div></div>
+    <div class="srow"><div class="srow-l">👨‍👩‍👧 Partner or family didn't support the idea</div><div class="bar-w"><div class="bar" style="width:54px;"></div><span class="bnum">18%</span></div></div>
+    <div class="srow"><div class="srow-l">🗣️ Couldn't find a language or cultural match</div><div class="bar-w"><div class="bar" style="width:36px;"></div><span class="bnum">12%</span></div></div>
+    <div class="srow"><div class="srow-l">🏥 Thought midwife or doctor was enough</div><div class="bar-w"><div class="bar" style="width:27px;"></div><span class="bnum">9%</span></div></div>
+  </div>
+  <div class="qbox"><div class="qnum">Q4</div><div class="qtext">What is the biggest barrier? Does this surprise you? How does this information change how you might <strong>introduce yourself</strong> and your services to a new client?<br><br>
+  The biggest barrier is: <input class="gap" size="28" placeholder="..."><br><br>
+  <textarea class="txt-input" rows="3" placeholder="How does this change your introduction?"></textarea>
+  </div></div>
+  <div class="qbox"><div class="qnum">Q5</div><div class="qtext">40% of women didn't know what a doula does. Which of them shows <strong>this barrier most clearly</strong> in her behaviour?<br><br>
+  <div class="radio-group">
+    <label class="radio-opt" onclick="selectRadio(this,'q5','Mia')"><span>🌊 Mia</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'q5','Sara')"><span>📋 Sara</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'q5','Elena')"><span>🌸 Elena</span></label>
+  </div>
+  <textarea class="txt-input" rows="2" placeholder="Explain why in one sentence..."></textarea>
+  </div></div>
+  <div style="font-size:11px;color:var(--muted);font-weight:700;">Source: GoodRx National Survey, 2024 · n=1,015 · Multiple answers permitted</div>
+</div>
+
+<!-- ═══ SLIDE 8: MESSAGES + DECISION ═══ -->
+<div class="slide" id="s8">
+  <div class="eyebrow">💌 Stage 3B · Decision Point</div>
+  <div class="page-title">The Next Morning</div>
+  <div class="page-sub">You introduced yourself at the end of the Tender Roots session. The next morning, all three women write to you privately.</div>
+  <div class="three-col">
+    <div class="mc"><div class="mc-top"><div class="mc-av mia">🌊</div><div class="mc-n">Mia</div><div class="mc-t">7:42 AM</div></div><div class="mc-bub">"Hi, I hope it's okay to write. I've been doing more research and I woke up with cramps this morning — now I'm really scared. Can you tell me if that's normal? I think I need to talk to someone."</div></div>
+    <div class="mc"><div class="mc-top"><div class="mc-av sara">📋</div><div class="mc-n">Sara</div><div class="mc-t">9:15 AM</div></div><div class="mc-bub">"I'd like to arrange a consultation to discuss my birth plan in detail, understand exactly what your services include, and discuss costs. Please send me your availability."</div></div>
+    <div class="mc"><div class="mc-top"><div class="mc-av elena">🌸</div><div class="mc-n">Elena</div><div class="mc-t">11:30 AM</div></div><div class="mc-bub">"Hi... I don't even know why I'm writing. I just really connected with what you said. I feel like I have no idea what I'm doing. I just need someone to talk to. Sorry if this is the wrong thing to write."</div></div>
+  </div>
+  <div class="wcard">
+    <div class="ctag teal">3C · Compare and Decide</div>
+    <table class="atbl" style="margin-bottom:14px;">
+      <thead><tr><th style="width:70px;">Client</th><th>Client type (confirm or change from pre-class)</th><th>Main challenge for you as a doula</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--teal-dark);">MIA</td>
+          <td><select class="sel-input"><option value="">Choose type...</option><option>Worrier</option><option>Researcher</option><option>Overwhelmed</option><option>Controller</option><option>Reserved</option><option>Grounded</option></select></td>
+          <td><input class="td-input" placeholder="e.g. medical advice boundary"></td></tr>
+        <tr><td style="color:var(--coral);">SARA</td>
+          <td><select class="sel-input"><option value="">Choose type...</option><option>Worrier</option><option>Researcher</option><option>Overwhelmed</option><option>Controller</option><option>Reserved</option><option>Grounded</option></select></td>
+          <td><input class="td-input" placeholder="e.g. guarantee / control boundary"></td></tr>
+        <tr><td style="color:#CC6600;">ELENA</td>
+          <td><select class="sel-input"><option value="">Choose type...</option><option>Worrier</option><option>Researcher</option><option>Overwhelmed</option><option>Controller</option><option>Reserved</option><option>Grounded</option></select></td>
+          <td><input class="td-input" placeholder="e.g. therapy / emotional boundary"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="qbox"><div class="qnum">Q8</div><div class="qtext">Which client would be <strong>most challenging</strong> for a new doula — and is "challenging" a reason to take a client or avoid one?<br><br>
+  Most challenging: <div class="radio-group">
+    <label class="radio-opt" onclick="selectRadio(this,'q8','Mia')"><span>🌊 Mia</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'q8','Sara')"><span>📋 Sara</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'q8','Elena')"><span>🌸 Elena</span></label>
+  </div>
+  <textarea class="txt-input" rows="3" placeholder="Explain your reasoning..."></textarea>
+  </div></div>
+  <div class="qbox"><div class="qnum">Q9</div><div class="qtext">Which message contains language that <strong>crosses into medical advice territory</strong>?<br><br>
+  The message: <div class="radio-group">
+    <label class="radio-opt" onclick="selectRadio(this,'q9','Mia')"><span>🌊 Mia</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'q9','Sara')"><span>📋 Sara</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'q9','Elena')"><span>🌸 Elena</span></label>
+  </div>
+  What can you say? <textarea class="txt-input" rows="2" placeholder="As a doula, you CAN say..."></textarea>
+  What must you NOT say? <textarea class="txt-input" rows="2" placeholder="As a doula, you CANNOT say..."></textarea>
+  </div></div>
+  <div class="ibox coral"><div class="ii">🎯</div><div><strong>Your Decision:</strong> Choose ONE client to work with.<br><br>
+  <div class="radio-group">
+    <label class="radio-opt" onclick="selectRadio(this,'dec','Mia')"><span>🌊 Mia</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'dec','Sara')"><span>📋 Sara</span></label>
+    <label class="radio-opt" onclick="selectRadio(this,'dec','Elena')"><span>🌸 Elena</span></label>
+  </div>
+  <textarea class="txt-input" rows="3" placeholder="Why her? What is her client type? What professional boundaries do you need to hold?"></textarea>
+  </div></div>
+</div>
+
+<!-- ═══ SLIDE 9: ROLEPLAY ═══ -->
+<div class="slide" id="s9">
+  <div class="eyebrow">🎭 Stage 4 · Speaking</div>
+  <div class="page-title">The First Consultation</div>
+  <div class="page-sub">Your teacher will play the role of your chosen client. Conduct a first consultation in English using all five structural stages.</div>
+  <div class="wcard" style="margin-bottom:18px;">
+    <div class="ctag teal">📋 Consultation Brief</div>
+    <div class="two-col" style="margin-bottom:0;">
+      <div><div class="cp"><strong>Duration:</strong> 8–12 minutes</div><div class="cp"><strong>Format:</strong> Online video call</div><div class="cp"><strong>Goal:</strong> Build trust, understand needs, explain your role</div></div>
+      <div><div class="cp"><strong>⚠ Remember:</strong> You are a doula, not a doctor. No medical advice, no diagnosis, no guarantees.</div></div>
+    </div>
+  </div>
+  <div class="three-col">
+    <div class="pc"><div class="pnum">1</div><div class="ptitle">Open the Meeting</div><div class="pbody">Set the agenda. Explain the time. Give a brief overview of your role.</div></div>
+    <div class="pc"><div class="pnum">2</div><div class="ptitle">Invite to Speak</div><div class="pbody">Use listening language. Let the client lead first. Take mental notes.</div></div>
+    <div class="pc"><div class="pnum">3</div><div class="ptitle">Acknowledge Emotions</div><div class="pbody">Normalise. Validate. Do not minimise, do not panic.</div></div>
+    <div class="pc"><div class="pnum">4</div><div class="ptitle">Explain Your Role</div><div class="pbody">Hold professional boundaries clearly and warmly.</div></div>
+    <div class="pc"><div class="pnum">5</div><div class="ptitle">Close Clearly</div><div class="pbody">Give next steps. Confirm what happens after the call.</div></div>
+    <div class="pc accent"><div class="pnum">⚡</div><div class="ptitle">Mid-call challenge</div><div class="pbody">Your teacher will introduce a complication. Stay professional.</div></div>
+  </div>
+  <div class="wcard">
+    <div class="ctag teal">Language Checklist — Track What You Use</div>
+    <table class="lang-tbl">
+      <thead><tr><th>Category</th><th>Phrase you used (write it down)</th></tr></thead>
+      <tbody>
+        <tr><td>Opening & agenda</td><td><input class="td-input" placeholder="Write the phrase you used..."></td></tr>
+        <tr><td>Inviting client to speak</td><td><input class="td-input" placeholder="Write the phrase you used..."></td></tr>
+        <tr><td>Acknowledging emotion</td><td><input class="td-input" placeholder="Write the phrase you used..."></td></tr>
+        <tr><td>Setting professional boundary</td><td><input class="td-input" placeholder="Write the phrase you used..."></td></tr>
+        <tr><td>Meeting control</td><td><input class="td-input" placeholder="Write the phrase you used..."></td></tr>
+        <tr><td>Closing + next steps</td><td><input class="td-input" placeholder="Write the phrase you used..."></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 10: WRITING ═══ -->
+<div class="slide" id="s10">
+  <div class="eyebrow">✉️ Stage 4 · Writing Task</div>
+  <div class="page-title">Follow-up Message</div>
+  <div class="page-sub">The consultation is over. Write a professional follow-up message to your chosen client. Send it the same evening.</div>
+  <div class="ibox teal"><div class="ii">✉️</div><div><strong>Instructions:</strong> 60–80 words · Professional but warm · No medical advice · Use phrases from the language checklist<br><br>Your message must include: ✓ Acknowledge what she shared &nbsp; ✓ One supportive sentence &nbsp; ✓ One sentence about your role &nbsp; ✓ A clear next step</div></div>
+  <div class="wcard">
+    <div class="ctag teal">Write your message here</div>
+    <textarea class="txt-input" id="followup-msg" rows="7" placeholder="Dear [Client name],
+
+Write your follow-up message here..." oninput="countWords(this,'wc-s10')"></textarea>
+    <div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:6px;">Word count: <span id="wc-s10">0</span> / 60–80 words</div>
+  </div>
+  <div class="ibox lav"><div class="ii">🔍</div><div><strong>After writing:</strong> Read your message aloud. Does it sound warm? Does it cross any professional boundaries? Did you use any medical language by accident?</div></div>
+</div>
+
+<!-- ═══ SLIDE 11: HOMEWORK + REFLECTION ═══ -->
+<div class="slide" id="s11">
+  <div class="hero hw-hero">
+    <div class="hero-left">
+      <div class="hero-tag">📚 Homework + Reflection</div>
+      <div class="hero-h">After the Lesson</div>
+      <div class="hero-d">Three messages to write + honest self-reflection. Bring everything to your next lesson.</div>
+    </div>
+    <div class="hero-right"><div class="hc1"></div><div class="hc2"></div><div class="hero-em">🌙</div></div>
+  </div>
+  <div class="ibox mint"><div class="ii">✉️</div><div><strong>Listen to all three audio messages again at home.</strong> This time you are not observing — you are the doula. Write a professional reply to each woman. 50–70 words per message. Each message must sound different — because each woman is different.</div></div>
+  <div class="three-col">
+    <div class="wcard teal-l">
+      <div class="ctag teal">Message 1 · Reply to Mia 🌊</div>
+      <textarea class="txt-input" rows="6" placeholder="Dear Mia,
+
+Write your reply here..." oninput="countWords(this,'wc-mia')"></textarea>
+      <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:5px;">Words: <span id="wc-mia">0</span> / 50–70</div>
+    </div>
+    <div class="wcard coral-l">
+      <div class="ctag coral">Message 2 · Reply to Sara 📋</div>
+      <textarea class="txt-input" rows="6" placeholder="Dear Sara,
+
+Write your reply here..." oninput="countWords(this,'wc-sara')"></textarea>
+      <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:5px;">Words: <span id="wc-sara">0</span> / 50–70</div>
+    </div>
+    <div class="wcard peach-l">
+      <div class="ctag peach">Message 3 · Reply to Elena 🌸</div>
+      <textarea class="txt-input" rows="6" placeholder="Dear Elena,
+
+Write your reply here..." oninput="countWords(this,'wc-elena')"></textarea>
+      <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:5px;">Words: <span id="wc-elena">0</span> / 50–70</div>
+    </div>
+  </div>
+  <div class="wcard">
+    <div class="ctag teal">🔍 Workshop Reflection — Rate Yourself (1 = needs work · 5 = confident)</div>
+    <table class="ref-tbl">
+      <thead><tr><th>Area</th><th>Your rating</th><th>One thing to improve</th></tr></thead>
+      <tbody>
+        <tr><td>Early pregnancy symptom vocabulary</td><td><div class="stars"><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span></div></td><td></td></tr>
+        <tr><td>Identifying client types from language</td><td><div class="stars"><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span></div></td><td></td></tr>
+        <tr><td>Holding professional boundaries</td><td><div class="stars"><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span></div></td><td></td></tr>
+        <tr><td>Consultation structure (5 stages)</td><td><div class="stars"><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span></div></td><td></td></tr>
+        <tr><td>Follow-up message quality</td><td><div class="stars"><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span><span class="star" onclick="rate(this)">⭐</span></div></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="sl-info" id="si">Section 1 of 12 · Welcome</div>
+  <div class="btns">
+    <button class="btn btn-o" id="pb" onclick="nav(-1)" disabled>← Previous</button>
+    <button class="btn btn-f" id="nb" onclick="nav(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const TITLES=['Welcome','Read the Profiles','Listening Task','Preparation Questions','Stage 1 · Setup','Stage 2 · Discussion','Stage 2 · Language','Stage 3 · Data','Stage 3 · Messages','Stage 4 · Roleplay','Stage 4 · Writing','Homework + Reflection'];
+const N=12;
+let cur=0;
+
+function g(n){
+  document.getElementById('s'+cur).classList.remove('active');
+  document.getElementById('n'+cur).classList.remove('active');
+  document.getElementById('n'+cur).classList.add('done');
+  const ck=document.getElementById('c'+cur);
+  ck.textContent='✓';ck.style.cssText='background:var(--mint);border-color:var(--mint);color:white;font-size:8px;';
+  cur=n;
+  document.getElementById('s'+cur).classList.add('active');
+  document.getElementById('n'+cur).classList.remove('done');
+  document.getElementById('n'+cur).classList.add('active');
+  document.getElementById('ms').scrollTop=0;
+  upd();
+}
+
+function nav(d){const nx=cur+d;if(nx>=0&&nx<N)g(nx);}
+
+function upd(){
+  document.getElementById('pb').disabled=cur===0;
+  document.getElementById('nb').disabled=cur===N-1;
+  document.getElementById('nb').textContent=cur===N-1?'✓ Complete':'Next →';
+  document.getElementById('si').textContent='Section '+(cur+1)+' of '+N+' · '+TITLES[cur];
+  document.getElementById('pf').style.width=Math.round((cur+1)/N*100)+'%';
+  document.getElementById('pt').textContent=(cur+1)+' / '+N;
+}
+
+function rate(el){
+  const stars=el.parentElement.querySelectorAll('.star');
+  const idx=Array.from(stars).indexOf(el);
+  stars.forEach((s,i)=>{s.classList.toggle('on',i<=idx);});
+}
+
+// Radio select
+const radioState={};
+function selectRadio(el,group,val){
+  const container=el.closest('.radio-group');
+  container.querySelectorAll('.radio-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  radioState[group]=val;
+}
+
+// Check P1 answers
+const P1_ANSWERS={mia:'Worrier',sara:'Researcher',elena:'Overwhelmed'};
+function checkP1(){
+  let correct=0,total=3;
+  Object.entries(P1_ANSWERS).forEach(([k,v])=>{
+    const sel=radioState[k];
+    const btns=document.getElementById('rg-'+k).querySelectorAll('.radio-opt');
+    btns.forEach(b=>{
+      b.classList.remove('correct','wrong');
+      if(b.textContent.trim()===v) b.classList.add('correct');
+      else if(b.classList.contains('selected') && b.textContent.trim()!==v) b.classList.add('wrong');
+    });
+    if(sel===v) correct++;
+  });
+  const r=document.getElementById('p1-result');
+  r.style.display='block';
+  if(correct===3){r.className='result-msg correct';r.textContent='✓ Perfect! All three correct. Mia = Worrier, Sara = Researcher, Elena = Overwhelmed.';}
+  else if(correct>0){r.className='result-msg partial';r.textContent=correct+'/3 correct. Check the highlighted answers and try again.';}
+  else{r.className='result-msg wrong';r.textContent='Not quite. Think about what each woman is asking for and how she communicates.';}
+}
+
+// Check fill-in-gaps
+function checkGaps(){
+  const gaps=document.querySelectorAll('#s5 .gap[data-answer]');
+  let correct=0;
+  gaps.forEach(g=>{
+    const ans=g.getAttribute('data-answer').toLowerCase().trim();
+    const val=g.value.toLowerCase().trim();
+    g.classList.remove('correct','wrong');
+    if(val===ans){g.classList.add('correct');correct++;}
+    else if(val!==''){g.classList.add('wrong');}
+  });
+  const r=document.getElementById('gaps-result');
+  r.style.display='block';
+  const total=gaps.length;
+  if(correct===total){r.className='result-msg correct';r.textContent='✓ Excellent! All '+total+' gaps correct!';}
+  else if(correct>=total*0.6){r.className='result-msg partial';r.textContent=correct+'/'+total+' correct. Red fields show mistakes — check spelling carefully.';}
+  else{r.className='result-msg wrong';r.textContent=correct+'/'+total+' correct. Listen again and focus on the highlighted vocabulary.';}
+}
+
+// Check matching
+const MATCH_ANSWERS={
+  'these waves of fatigue that just come and go':'Mia',
+  'I don\'t want general reassurance':'Sara',
+  'I feel so detached from it all':'Elena',
+  'I couldn\'t focus at work at all this week':'Mia',
+  'if I don\'t prepare for everything myself, no one else will':'Sara',
+  'I cried three times yesterday and I don\'t even know why':'Elena'
+};
+function checkMatch(){
+  const rows=document.querySelectorAll('#s6 .atbl tbody tr');
+  let correct=0;
+  rows.forEach((row,i)=>{
+    const phrase=row.querySelector('td em').textContent.replace(/"/g,'').trim();
+    const sel=row.querySelector('select').value;
+    const ans=Object.entries(MATCH_ANSWERS).find(([k])=>phrase.includes(k.substring(0,20)));
+    if(ans && sel===ans[1]) correct++;
+  });
+  const r=document.getElementById('match-result');
+  r.style.display='block';
+  const total=rows.length;
+  if(correct===total){r.className='result-msg correct';r.textContent='✓ Perfect match! You know the voices well.';}
+  else if(correct>=total*0.5){r.className='result-msg partial';r.textContent=correct+'/'+total+' correct. Go back to the transcript and check carefully.';}
+  else{r.className='result-msg wrong';r.textContent=correct+'/'+total+' correct. Re-read the profiles and try again.';}
+}
+
+// Word counter
+function countWords(el,spanId){
+  const words=el.value.trim().split(/\s+/).filter(w=>w.length>0);
+  const n=words.length;
+  const sp=document.getElementById(spanId);
+  if(!sp)return;
+  sp.textContent=n;
+  sp.style.color=n>=50&&n<=80?'#059669':n>80?'#CC4433':'var(--muted)';
+}
+</script>
+</body>
+</html>
